@@ -62,7 +62,8 @@ public static class GamesEndpoints
             );
 
             return Results.Created($"/games/{gameDto.Id}", gameDto);
-        });
+        })
+        .RequireAuthorization();
 
         group.MapPut("/{id}", async (int id , UpdateGameDto updateGame,
          GameStoreContext dbContext) => 
@@ -79,8 +80,9 @@ public static class GamesEndpoints
             await dbContext.SaveChangesAsync();
             
             return Results.NoContent();
-            
-        });
+
+        })
+        .RequireAuthorization();
 
         group.MapDelete("/{id}", async (int id, GameStoreContext dbContext) =>
         {
@@ -89,6 +91,7 @@ public static class GamesEndpoints
                 .ExecuteDeleteAsync();
 
             return Results.NoContent();     
-        });
+        })
+        .RequireAuthorization();
     }
 }
